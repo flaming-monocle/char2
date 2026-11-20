@@ -10,6 +10,11 @@ from PyQt6.QtWidgets import (
 )
 
 from creation.step0_options import Options
+from creation.step1_class import Class
+from creation.step2_origin import Origin
+from creation.step3_abilityscores import AbilityScores
+from creation.step4_alignment import Alignment
+from creation.step5_details import Details
 
 
 class MainWindow(QMainWindow):

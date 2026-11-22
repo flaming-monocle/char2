@@ -9,12 +9,13 @@ from PyQt6.QtWidgets import (
     QStackedWidget,
 )
 
-from creation.step0_options import Options
-from creation.step1_class import Class
-from creation.step2_origin import Origin
-from creation.step3_abilityscores import AbilityScores
-from creation.step4_alignment import Alignment
-from creation.step5_details import Details
+from step0_options import Options
+from step1_class import ClassSelect
+
+# from step2_origin import Origin
+# from step3_abilityscores import AbilityScores
+# from step4_alignment import Alignment
+# from step5_details import Details
 
 
 class MainWindow(QMainWindow):
@@ -29,14 +30,14 @@ class MainWindow(QMainWindow):
         self.stack = QStackedWidget()
 
         self.step0 = Options()
-        # self.step1 = Class()
+        self.step1 = ClassSelect()
         # self.step2 = Origin()
         # self.step3 = AbilityScores()
-        # self.step4 = Alignment
-        # self.step5 = Details
+        # self.step4 = Alignment()
+        # self.step5 = Details()
 
         self.stack.addWidget(self.step0)
-        # self.stack.addWidget(self.step1)
+        self.stack.addWidget(self.step1)
         # self.stack.addWidget(self.step2)
         # self.stack.addWidget(self.step3)
         # self.stack.addWidget(self.step4)
@@ -65,10 +66,6 @@ class MainWindow(QMainWindow):
     def go_next(self):
         current_index = self.stack.currentIndex()
         if current_index < self.stack.count() - 1:
-            if current_index == 0:
-                print(
-                    f"Captured data from step 0: Stat generation via {self.step1.get_data()}"
-                )
             self.stack.setCurrentIndex(current_index + 1)
             self.update_nav_state()
 
@@ -84,9 +81,21 @@ class MainWindow(QMainWindow):
         self.btn_next.setEnabled(current_index < self.stack.count() - 1)
 
         if current_index == self.stack.count() - 1:
+            self.btn_next.setEnabled(self.check_finished())
+
             self.btn_next.setText("Finish")
         else:
             self.btn_next.setText("Next")
+
+    def check_finished(self):
+        if self.step1.selClass == "":
+            return False
+        # elif self.step2.selOrigin == "":
+        #     return False
+        # elif self.step3.statsValid == False:
+        #     return False
+        else:
+            return True
 
 
 if __name__ == "__main__":

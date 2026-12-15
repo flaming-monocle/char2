@@ -25,7 +25,7 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("Char2")
         self.resize(500, 800)
 
-        main_layout = QVBoxLayout()
+        layout = QVBoxLayout()
 
         self.stack = QStackedWidget()
 
@@ -43,7 +43,7 @@ class MainWindow(QMainWindow):
         # self.stack.addWidget(self.step4)
         # self.stack.addWidget(self.step5)
 
-        main_layout.addWidget(self.stack)
+        layout.addWidget(self.stack)
 
         nav_layout = QHBoxLayout()
         self.btn_prev = QPushButton("Previous")
@@ -55,10 +55,10 @@ class MainWindow(QMainWindow):
         nav_layout.addWidget(self.btn_prev)
         nav_layout.addWidget(self.btn_next)
 
-        main_layout.addLayout(nav_layout)
+        layout.addLayout(nav_layout)
 
         central_widget = QWidget()
-        central_widget.setLayout(main_layout)
+        central_widget.setLayout(layout)
         self.setCentralWidget(central_widget)
 
         self.update_nav_state()

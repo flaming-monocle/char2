@@ -1,4 +1,11 @@
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QLabel, QComboBox
+import sys
+from PyQt6.QtWidgets import (
+    QWidget,
+    QVBoxLayout,
+    QLabel,
+    QComboBox,
+    QApplication,
+)
 
 
 class Options(QWidget):
@@ -21,3 +28,9 @@ class Options(QWidget):
 
     def get_data(self):
         return self.statGen.text()
+
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    window = Options()
+    sys.exit(app.exec())
